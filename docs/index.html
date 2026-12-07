@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Kita — Katalog & Profil Toko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-dark: #312e81;
+            --accent: #f97316;
+            --success: #16a34a;
+            --border: #e2e8f0;
+            --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 10% 8%, rgba(79, 70, 229, 0.12), transparent 40%),
+                radial-gradient(circle at 90% 12%, rgba(236, 72, 153, 0.10), transparent 40%),
+                var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .section-panel {
+            border-radius: 24px;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero {
+            border-radius: 20px;
+            padding: 32px 28px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+            color: #ffffff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
+            margin-bottom: 24px;
+        }
+
+        .pill-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #e0e7ff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 10px #34d399;
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 580px;
+            color: #cbd5e1;
+            font-size: 0.96rem;
+        }
+
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(249, 115, 22, 0.45);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #ffffff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 420px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .stats-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .stat-pill {
+            background: #f1f5f9;
+            padding: 7px 14px;
+            border-radius: 999px;
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 34px rgba(79, 70, 229, 0.14);
+        }
+
+        .card-banner {
+            height: 100px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 65%, #db2777 100%);
+        }
+
+        .product-card:nth-child(3n+2) .card-banner {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 65%, #4f46e5 100%);
+        }
+
+        .product-card:nth-child(3n) .card-banner {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 65%, #0284c7 100%);
+        }
+
+        .num-tag {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .stock-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .stock-badge.low {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .stock-badge.out {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex: 1;
+        }
+
+        .card-body h3 {
+            margin: 0 0 6px;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .card-body p {
+            margin: 0 0 14px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            min-height: 40px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .price-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .price-val {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .card-footer {
+            padding: 12px 18px 16px;
+            background: #f8fafc;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-wa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--success);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-wa:hover {
+            background: #15803d;
+        }
+
+        .btn-remove-demo {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            background: #fee2e2;
+            color: #991b1b;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-remove-demo:hover {
+            background: #fecaca;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .pillar {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pillar h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .pillar p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .lecturer-box {
+            border-radius: 18px;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #ffffff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .lecturer-box small {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #a5b4fc;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .lecturer-box strong {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .contact-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .copy-btn {
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .copy-btn.copied {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .contact-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+
+        .contact-sub {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal tambah produk demo */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .modal-card p {
+            margin: 0 0 16px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-cancel {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 16px 32px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        .note-demo {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#katalog" class="brand">
+                <span class="brand-badge">TK</span>
+                <span>Toko Kita</span>
+            </a>
+            <div class="nav-links">
+                <a href="#katalog">Produk</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="katalog" class="section-panel">
+            <div class="hero">
+                <div>
+                    <div class="pill-live">
+                        <span class="dot-green"></span>
+                        KOLEKSI PILIHAN TERBARU
+                    </div>
+                    <h1>Katalog Produk Toko Kita</h1>
+                    <p>Temukan produk berkualitas dengan harga terbaik untuk kebutuhan harian, gaya kasual, hingga aktivitas produktifmu.</p>
+                </div>
+                <button type="button" id="openAddModal" class="btn-accent">+ Tambah Produk</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Cari nama atau deskripsi produk...">
+                </div>
+                <div class="stats-group">
+                    <span class="stat-pill">Total Produk: <strong id="visibleCount">0</strong></span>
+                    <span class="stat-pill">Total Stok: <strong id="totalStockCount">0 unit</strong></span>
+                </div>
+            </div>
+
+            <div class="grid-products" id="productGrid"></div>
+
+            <p class="note-demo">
+                * Catatan preview web statis: penambahan/penghapusan produk pada halaman ini tersimpan sementara di browser pengunjung (untuk database permanen gunakan server PHP/Laravel).
+            </p>
+        </section>
+
+        <section id="tentang" class="section-panel">
+            <div class="hero" style="margin-bottom: 20px;">
+                <div>
+                    <div class="pill-live">
+                        <span class="dot-green"></span>
+                        PROFIL &amp; KOMITMEN LAYANAN
+                    </div>
+                    <h2>Tentang Toko Kita</h2>
+                    <p>Toko Kita hadir sebagai etalase belanja modern yang mengutamakan kenyamanan customer, kejelasan informasi produk, serta pengelolaan katalog yang cepat dan terstruktur.</p>
+                </div>
+            </div>
+
+            <div class="pillars">
+                <article class="pillar">
+                    <h3>01 · Kualitas Terjaga</h3>
+                    <p>Setiap produk dipilih dengan cermat dan dipantau ketersediaannya secara berkala agar tetap layak dan siap dikirim ke customer.</p>
+                </article>
+                <article class="pillar">
+                    <h3>02 · Harga Transparan</h3>
+                    <p>Informasi harga serta jumlah stok tampil jelas di setiap kartu katalog tanpa biaya tersembunyi.</p>
+                </article>
+                <article class="pillar">
+                    <h3>03 · Mudah Dikelola</h3>
+                    <p>Pengelolaan daftar produk, harga, dan stok dirancang rapi agar informasi toko selalu up-to-date.</p>
+                </article>
+            </div>
+
+            <div class="lecturer-box">
+                <div>
+                    <small>Dosen Pengampu</small>
+                    <strong>MUHAMMAD IHSAN</strong>
+                </div>
+                <span class="stat-pill" style="background: rgba(255,255,255,0.14); color: #e0e7ff;">Proyek Web · Toko Kita</span>
+            </div>
+        </section>
+
+        <section id="kontak" class="section-panel">
+            <div class="hero" style="margin-bottom: 20px;">
+                <div>
+                    <div class="pill-live">
+                        <span class="dot-green"></span>
+                        PUSAT BANTUAN &amp; PEMESANAN
+                    </div>
+                    <h2>Kontak Toko Kita</h2>
+                    <p>Hubungi kami untuk informasi produk, pesanan, atau kerja sama.</p>
+                </div>
+                <a href="https://wa.me/6282238775247?text=Halo%20Toko%20Kita%2C%20saya%20ingin%20bertanya%20mengenai%20produk." target="_blank" rel="noopener" class="btn-accent" style="background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);">
+                    Chat WhatsApp Sekarang
+                </a>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-top">
+                        <span class="contact-label">WhatsApp / Telepon</span>
+                        <button type="button" class="copy-btn" data-copy="082238775247">Salin</button>
+                    </div>
+                    <div class="contact-val">082238775247</div>
+                    <p class="contact-sub">Respon cepat untuk cek stok dan pemesanan.</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-top">
+                        <span class="contact-label">Email Resmi</span>
+                        <button type="button" class="copy-btn" data-copy="zairafifah@gmail.com">Salin</button>
+                    </div>
+                    <div class="contact-val">zairafifah@gmail.com</div>
+                    <p class="contact-sub">Untuk pertanyaan detail atau kerja sama.</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-top">
+                        <span class="contact-label">Jam Operasional</span>
+                    </div>
+                    <div class="contact-val">Senin – Sabtu, 08.00 – 20.00 WIB</div>
+                    <p class="contact-sub">Layanan pelanggan siap membantu setiap hari kerja.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Toko Kita. Semua hak dilindungi. &bull; Dosen Pengampu: <strong>MUHAMMAD IHSAN</strong>
+    </footer>
+
+    <div class="modal-backdrop" id="addModal">
+        <div class="modal-card">
+            <h3>Tambah Produk (Preview)</h3>
+            <p>Tambahkan produk untuk mencoba tampilan katalog secara langsung.</p>
+            <form id="addProductForm">
+                <div class="field">
+                    <label for="prodName">Nama Produk</label>
+                    <input type="text" id="prodName" required placeholder="Contoh: Hoodie Polos">
+                </div>
+                <div class="field">
+                    <label for="prodDesc">Deskripsi</label>
+                    <textarea id="prodDesc" rows="2" placeholder="Deskripsi singkat produk..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="prodPrice">Harga (Rp)</label>
+                    <input type="number" id="prodPrice" min="0" required value="85000">
+                </div>
+                <div class="field">
+                    <label for="prodStock">Stok (unit)</label>
+                    <input type="number" id="prodStock" min="0" required value="15">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="closeAddModal" class="btn-cancel">Batal</button>
+                    <button type="submit" class="btn-accent" style="padding: 9px 16px; border-radius: 10px;">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const initialProducts = [
+                { id: 1, nama: 'Kaos Polos', deskripsi: 'Kaos katun nyaman untuk harian', harga: 75000, stok: 50 },
+                { id: 2, nama: 'Topi Baseball', deskripsi: 'Topi kasual gaya modern', harga: 45000, stok: 30 },
+                { id: 3, nama: 'Tumbler', deskripsi: 'Botol minum tahan panas dan dingin', harga: 90000, stok: 20 },
+                { id: 4, nama: 'Tote Bag', deskripsi: 'Tas serbaguna untuk kuliah dan kerja', harga: 60000, stok: 40 }
+            ];
+
+            let products = initialProducts.slice();
+            const grid = document.getElementById('productGrid');
+            const searchInput = document.getElementById('searchInput');
+            const visibleCountEl = document.getElementById('visibleCount');
+            const totalStockEl = document.getElementById('totalStockCount');
+
+            function formatRp(num) {
+                return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+            }
+
+            function renderProducts() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                const filtered = products.filter(function (p) {
+                    return (p.nama + ' ' + (p.deskripsi || '')).toLowerCase().includes(q);
+                });
+
+                grid.innerHTML = '';
+                filtered.forEach(function (p, idx) {
+                    const stok = Number(p.stok || 0);
+                    let badgeClass = 'stock-badge';
+                    let badgeText = 'Tersedia · ' + stok + ' unit';
+                    if (stok <= 0) {
+                        badgeClass = 'stock-badge out';
+                        badgeText = 'Habis';
+                    } else if (stok <= 10) {
+                        badgeClass = 'stock-badge low';
+                        badgeText = 'Stok Menipis (' + stok + ')';
+                    }
+
+                    const waMsg = encodeURIComponent(
+                        'Halo Toko Kita, saya tertarik dengan produk *' + p.nama + '* (' + formatRp(p.harga) + '). Apakah stok masih tersedia?'
+                    );
+
+                    const card = document.createElement('article');
+                    card.className = 'product-card';
+                    card.innerHTML =
+                        '<div>' +
+                            '<div class="card-banner">' +
+                                '<span class="num-tag">#' + String(idx + 1).padStart(2, '0') + '</span>' +
+                                '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+                            '</div>' +
+                            '<div class="card-body">' +
+                                '<h3>' + escapeHtml(p.nama) + '</h3>' +
+                                '<p>' + escapeHtml(p.deskripsi || 'Produk pilihan berkualitas dari Toko Kita.') + '</p>' +
+                                '<div class="price-row">' +
+                                    '<span class="price-label">Harga</span>' +
+                                    '<span class="price-val">' + formatRp(p.harga) + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="card-footer">' +
+                            '<a href="https://wa.me/6282238775247?text=' + waMsg + '" target="_blank" rel="noopener" class="btn-wa">Pesan via WhatsApp</a>' +
+                            '<button type="button" class="btn-remove-demo" data-id="' + p.id + '">Hapus (Preview)</button>' +
+                        '</div>';
+                    grid.appendChild(card);
+                });
+
+                visibleCountEl.textContent = filtered.length;
+                const totalStok = products.reduce(function (acc, item) {
+                    return acc + Number(item.stok || 0);
+                }, 0);
+                totalStockEl.textContent = totalStok + ' unit';
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            searchInput.addEventListener('input', renderProducts);
+
+            grid.addEventListener('click', function (e) {
+                const btn = e.target.closest('.btn-remove-demo');
+                if (!btn) return;
+                const id = Number(btn.getAttribute('data-id'));
+                products = products.filter(function (p) { return p.id !== id; });
+                renderProducts();
+            });
+
+            const modal = document.getElementById('addModal');
+            document.getElementById('openAddModal').addEventListener('click', function () {
+                modal.classList.add('open');
+            });
+            document.getElementById('closeAddModal').addEventListener('click', function () {
+                modal.classList.remove('open');
+            });
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) modal.classList.remove('open');
+            });
+
+            document.getElementById('addProductForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const nama = document.getElementById('prodName').value.trim();
+                const deskripsi = document.getElementById('prodDesc').value.trim();
+                const harga = Number(document.getElementById('prodPrice').value || 0);
+                const stok = Number(document.getElementById('prodStock').value || 0);
+                if (!nama) return;
+
+                products.push({
+                    id: Date.now(),
+                    nama: nama,
+                    deskripsi: deskripsi,
+                    harga: harga,
+                    stok: stok
+                });
+                this.reset();
+                document.getElementById('prodPrice').value = '85000';
+                document.getElementById('prodStock').value = '15';
+                modal.classList.remove('open');
+                renderProducts();
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const val = this.getAttribute('data-copy');
+                    const orig = this.textContent;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(val).catch(function () {});
+                    }
+                    this.textContent = 'Tersalin!';
+                    this.classList.add('copied');
+                    const ref = this;
+                    setTimeout(function () {
+                        ref.textContent = orig;
+                        ref.classList.remove('copied');
+                    }, 1600);
+                });
+            });
+
+            renderProducts();
+        })();
+    </script>
+</body>
+</html>
